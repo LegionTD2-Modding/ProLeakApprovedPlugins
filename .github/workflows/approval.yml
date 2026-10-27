@@ -1,4 +1,4 @@
-name: approval
+name: Plugin approval
 
 on:
   issues:

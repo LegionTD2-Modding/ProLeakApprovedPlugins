@@ -1,4 +1,4 @@
-name: registry
+name: Registry check
 
 # No path filter: the check is required on main, and a skipped required check never passes.
 on:
