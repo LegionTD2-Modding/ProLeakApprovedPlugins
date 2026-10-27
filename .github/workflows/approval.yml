@@ -18,7 +18,10 @@ permissions: {}
 jobs:
   bot:
     # Only request issues and the bot's own pull request branches; forks and other issues never queue a run.
-    if: github.event_name == 'issues' || github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      (github.event_name == 'issues' && contains(github.event.issue.body, '### Repository')) ||
+      (github.event_name != 'issues' && github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'approval/'))
     runs-on: ubuntu-latest
     steps:
       - id: bot
