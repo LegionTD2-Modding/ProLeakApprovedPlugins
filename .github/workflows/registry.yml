@@ -1,0 +1,31 @@
+name: registry
+
+on:
+  push:
+    paths: ["approved.json", ".github/workflows/registry.yml"]
+  pull_request:
+    paths: ["approved.json", ".github/workflows/registry.yml"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: registry
+          submodules: false
+
+      # ProLeak's own parser checks the file, as the game will read it.
+      - uses: actions/checkout@v7
+        with:
+          repository: LegionTD2-Modding/ProLeak
+          path: proleak
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: proleak/global.json
+
+      - name: Validate the registry
+        env:
+          ProLeakRegistryDir: ${{ github.workspace }}/registry
+        run: dotnet test proleak/tests/ProLeak.Core.Tests -c Release --filter "FullyQualifiedName~RegistryTests.ThePublishedRegistryValidates"
