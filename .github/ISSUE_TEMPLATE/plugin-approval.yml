@@ -1,0 +1,58 @@
+name: Plugin approval
+description: Ask for a plugin, or a new version of it, to be listed in ProLeak's Mods menu.
+title: "Plugin: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is the plugin's request for good: the first version and every update after it.
+        The bot checks the request, opens the pull request a maintainer reviews, and keeps its first
+        comment up to date with the request's status and history.
+
+        To fix a request or to ask for an update, edit this first post: change the commit, the version
+        and what it changes. See [Publishing plugins](https://proleak.kidev.org/publishing/) for what
+        the bot checks.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: The plugin's public GitHub repository, as owner/name or its URL.
+      placeholder: owner/name
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The full 40-character hash of the commit to approve, tagged v followed by its version.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version in plugin.yml at that commit.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Description
+      description: One line for the plugin list, at most 200 characters.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What this version changes
+      description: Players see it when this version installs. Required for an update; the first version may leave it empty.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have read the publishing guide.
+          required: true
+        - label: The plugin sends nothing to the game's official servers.
+          required: true

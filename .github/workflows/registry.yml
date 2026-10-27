@@ -1,10 +1,9 @@
 name: registry
 
+# No path filter: the check is required on main, and a skipped required check never passes.
 on:
   push:
-    paths: ["approved.json", ".github/workflows/registry.yml"]
   pull_request:
-    paths: ["approved.json", ".github/workflows/registry.yml"]
 
 jobs:
   validate:
