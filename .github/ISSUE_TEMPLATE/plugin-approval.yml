@@ -17,7 +17,7 @@ body:
     id: repository
     attributes:
       label: Repository
-      description: The plugin's public GitHub repository, owned by your own account, as owner/name or its URL.
+      description: The plugin's public GitHub repository, owned by your own account (reviewers and maintainers may name any), as owner/name or its URL.
       placeholder: owner/name
     validations:
       required: true
