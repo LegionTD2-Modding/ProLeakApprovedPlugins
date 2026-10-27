@@ -6,11 +6,12 @@ body:
     attributes:
       value: |
         This issue is the plugin's request for good: the first version and every update after it.
-        The bot checks the request, opens the pull request a maintainer reviews, and keeps its first
-        comment up to date with the request's status and history.
+        Each repository has one request; the bot closes a second one as a duplicate. The bot checks
+        the request, opens the pull request a maintainer reviews, and keeps its first comment up to
+        date with the request's status and history.
 
         To fix a request or to ask for an update, edit this first post: change the commit, the version
-        and what it changes. See [Publishing plugins](https://proleak.kidev.org/publishing/) for what
+        and what it changes. To change only the listed description, edit the description alone. See [Publishing plugins](https://proleak.kidev.org/publishing/) for what
         the bot checks.
   - type: input
     id: repository
@@ -39,7 +40,9 @@ body:
     id: description
     attributes:
       label: Description
-      description: One line for the plugin list, at most 200 characters.
+      description: >-
+        One line for the plugin list, at most 200 characters. Characters other than letters,
+        digits, spaces and . , : ; ' " ! ? ( ) / % + - become spaces.
     validations:
       required: true
   - type: textarea
