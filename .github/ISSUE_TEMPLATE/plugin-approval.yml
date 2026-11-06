@@ -11,7 +11,7 @@ body:
         date with the request's status and history.
 
         To fix a request or to ask for an update, edit this first post: change the commit, the version
-        and what it changes. To change only the listed description, edit the description alone. See [Publishing plugins](https://proleak.kidev.org/publishing/) for what
+        and what it changes. To change only the listed description, edit the description alone. See [Publishing plugins](https://proleak.org/publishing/) for what
         the bot checks.
   - type: input
     id: repository
