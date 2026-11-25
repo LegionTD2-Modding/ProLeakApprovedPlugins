@@ -1,4 +1,4 @@
-name: Registry check
+name: "[TEST] Check the plugin registry"
 
 # No path filter: the check is required on main, and a skipped required check never passes.
 on:
@@ -7,20 +7,22 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out the registry
+        uses: actions/checkout@v7.0.1
         with:
           path: registry
           submodules: false
 
       # ProLeak's own parser checks the file, as the game will read it.
-      - uses: actions/checkout@v7
+      - name: Check out ProLeak
+        uses: actions/checkout@v7.0.1
         with:
           repository: LegionTD2-Modding/ProLeak
           path: proleak
 
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: proleak/global.json
 

@@ -1,4 +1,4 @@
-name: Plugin approval
+name: "[BOT] Answer plugin approval requests"
 
 on:
   issues:
@@ -22,41 +22,44 @@ jobs:
       (github.event_name == 'issues' && contains(github.event.issue.body, '### Repository')) ||
       (github.event_name != 'issues' && github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'approval/'))
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - id: bot
-        uses: actions/create-github-app-token@v3
+      - name: Mint a token for the org's app
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ProLeakApprovedPlugins
 
-      - uses: actions/checkout@v7
+      - name: Check out the registry
+        uses: actions/checkout@v7.0.1
         with:
           path: registry
           fetch-depth: 0
           submodules: false
           token: ${{ steps.bot.outputs.token }}
 
-      - uses: actions/checkout@v7
+      - name: Check out ProLeak
+        uses: actions/checkout@v7.0.1
         with:
           repository: LegionTD2-Modding/ProLeak
           path: proleak
           persist-credentials: false
 
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: proleak/global.json
 
-      - name: Bot identity
+      - name: Look up the app's bot user
         id: who
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
           SLUG: ${{ steps.bot.outputs.app-slug }}
         run: echo "id=$(gh api "/users/${SLUG}%5Bbot%5D" --jq .id)" >> "$GITHUB_OUTPUT"
 
-      - name: Approval bot
+      - name: Run the approval bot
         env:
           BOT_TOKEN: ${{ steps.bot.outputs.token }}
           BOT_LOGIN: ${{ steps.bot.outputs.app-slug }}[bot]
