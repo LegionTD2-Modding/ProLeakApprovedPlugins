@@ -1,0 +1,177 @@
+name: "[BOT] Build the bundles of approval requests"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: bundles-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  pending:
+    name: Find the versions waiting for a bundle
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'approval/')
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    outputs:
+      plugins: ${{ steps.find.outputs.plugins }}
+    steps:
+      - name: Check out the request with its plugins' sources
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          submodules: true
+          persist-credentials: false
+
+      # Each plugin's latest version, at the commit its submodule holds, whose sources have a
+      # bundle folder and whose entry has no bundle yet.
+      - name: List them
+        id: find
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          registry = json.load(open("approved.json"))
+          pending = []
+          for p in registry["plugins"]:
+              latest = p["versions"][-1]
+              if "bundle" not in latest and os.path.isdir(os.path.join("plugins", p["id"], "bundle")):
+                  pending.append({"id": p["id"], "version": latest["version"]})
+          print("plugins=" + json.dumps(pending))
+          EOF
+
+  build:
+    name: Build ${{ matrix.plugin.id }} ${{ matrix.plugin.version }}
+    needs: pending
+    if: needs.pending.outputs.plugins != '[]'
+    runs-on: ubuntu-26.04
+    # Only the Unity licence: the build never holds a token that writes to the registry.
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.pending.outputs.plugins) }}
+    steps:
+      - name: Check out the request with its plugins' sources
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: registry
+          submodules: true
+          persist-credentials: false
+
+      - name: Check out ProLeak
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: LegionTD2-Modding/ProLeak
+          path: proleak
+          persist-credentials: false
+
+      - name: Read the bundle editor pin
+        run: echo "BUNDLE_UNITY=$(python3 proleak/tools/pin.py bundle_unity)" >> "$GITHUB_ENV"
+
+      - name: Check the bundle folder and lay out its project
+        env:
+          PLUGIN: ${{ matrix.plugin.id }}
+        run: proleak/tools/build-bundle.sh --prepare "registry/plugins/$PLUGIN" project
+
+      - name: Build the bundle
+        uses: game-ci/unity-builder@eb1b9fba120c6e62c9fb7a7a81d6c107ce004c45 # v6.0.0
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: ${{ env.BUNDLE_UNITY }}
+          targetPlatform: StandaloneWindows64
+          projectPath: project
+          buildMethod: ProLeakBundle.Build
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Keep the bundle
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: bundle-${{ matrix.plugin.id }}-${{ matrix.plugin.version }}
+          path: project/out/plugin.bundle
+          if-no-files-found: error
+
+  record:
+    name: Publish the bundles and record them in the request
+    needs: [pending, build]
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Mint a token for the org's app
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ProLeakApprovedPlugins
+
+      - name: Check out the request's branch
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ steps.bot.outputs.token }}
+
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: bundle-*
+          path: built
+
+      - name: Upload each bundle and write its hash into approved.json
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          PLUGINS: ${{ needs.pending.outputs.plugins }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release view bundles --repo "$REPO" > /dev/null 2>&1 ||
+            gh release create bundles --repo "$REPO" --title "Plugin bundles" --notes "The bundles the registry built."
+          python3 - <<'EOF'
+          import hashlib, json, os, shutil, subprocess
+          repo = os.environ["REPO"]
+          registry = json.load(open("approved.json"))
+          for want in json.loads(os.environ["PLUGINS"]):
+              name = f"{want['id']}-{want['version']}.bundle"
+              src = os.path.join("built", f"bundle-{want['id']}-{want['version']}", "plugin.bundle")
+              shutil.copyfile(src, name)
+              data = open(name, "rb").read()
+              subprocess.run(["gh", "release", "upload", "bundles", name, "--repo", repo, "--clobber"], check=True)
+              bundle = {"url": f"https://github.com/{repo}/releases/download/bundles/{name}",
+                        "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
+              plugin = next(p for p in registry["plugins"] if p["id"] == want["id"])
+              version = next(v for v in plugin["versions"] if v["version"] == want["version"])
+              notes = version.pop("notes")
+              version.pop("bundle", None)
+              version["bundle"] = bundle
+              version["notes"] = notes
+              os.remove(name)
+          with open("approved.json", "w") as f:
+              f.write(json.dumps(registry, indent=2, ensure_ascii=False) + "\n")
+          EOF
+
+      - name: Look up the app's bot user
+        id: who
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          SLUG: ${{ steps.bot.outputs.app-slug }}
+        run: echo "id=$(gh api "/users/${SLUG}%5Bbot%5D" --jq .id)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit the recorded bundles to the request
+        env:
+          BOT_LOGIN: ${{ steps.bot.outputs.app-slug }}[bot]
+          BOT_EMAIL: ${{ steps.who.outputs.id }}+${{ steps.bot.outputs.app-slug }}[bot]@users.noreply.github.com
+        run: |
+          git config user.name "$BOT_LOGIN"
+          git config user.email "$BOT_EMAIL"
+          git add approved.json
+          git commit -m "Record the built bundles"
+          git push
