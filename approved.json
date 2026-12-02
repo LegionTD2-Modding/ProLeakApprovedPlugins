@@ -70,6 +70,19 @@
           "notes": "First approved version."
         }
       ]
+    },
+    {
+      "id": "kidev.unit-pov",
+      "repo": "LegionTD2-Modding/Unit-POV",
+      "description": "See the game through the eyes of any unit",
+      "issue": 9,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "7c276c8bdb09b9b8987f313804234d583f4c806d",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
