@@ -1,4 +1,18 @@
 {
   "schema": 2,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "kidev.better-lane-skins",
+      "repo": "LegionTD2-Modding/Better-Lane-Skins",
+      "description": "Custom advanced lane shaders",
+      "issue": 1,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "0dfeb9cf9320ae2c7b06386f7ff7a02c994bbb8c",
+          "notes": "First approved version."
+        }
+      ]
+    }
+  ]
 }

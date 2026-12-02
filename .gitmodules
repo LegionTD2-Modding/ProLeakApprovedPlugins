@@ -1,0 +1,3 @@
+[submodule "plugins/kidev.better-lane-skins"]
+	path = plugins/kidev.better-lane-skins
+	url = https://github.com/LegionTD2-Modding/Better-Lane-Skins
