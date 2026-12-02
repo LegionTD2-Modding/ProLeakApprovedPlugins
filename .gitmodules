@@ -13,3 +13,6 @@
 [submodule "plugins/kidev.multi-cams"]
 	path = plugins/kidev.multi-cams
 	url = https://github.com/LegionTD2-Modding/Multi-Cams
+[submodule "plugins/kidev.unit-pov"]
+	path = plugins/kidev.unit-pov
+	url = https://github.com/LegionTD2-Modding/Unit-POV
