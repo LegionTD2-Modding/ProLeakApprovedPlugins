@@ -7,3 +7,6 @@
 [submodule "plugins/kidev.past-echo"]
 	path = plugins/kidev.past-echo
 	url = https://github.com/LegionTD2-Modding/Past-Echo
+[submodule "plugins/kidev.unit-tags"]
+	path = plugins/kidev.unit-tags
+	url = https://github.com/LegionTD2-Modding/Unit-Tags

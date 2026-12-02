@@ -44,6 +44,19 @@
           "notes": "First approved version."
         }
       ]
+    },
+    {
+      "id": "kidev.unit-tags",
+      "repo": "LegionTD2-Modding/Unit-Tags",
+      "description": "Puts a name from your list above each fighter you place",
+      "issue": 10,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "f87ce34eeae35fe0fcb770a0442b629823223cbc",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
