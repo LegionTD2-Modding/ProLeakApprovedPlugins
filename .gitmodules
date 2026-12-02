@@ -1,3 +1,6 @@
 [submodule "plugins/kidev.better-lane-skins"]
 	path = plugins/kidev.better-lane-skins
 	url = https://github.com/LegionTD2-Modding/Better-Lane-Skins
+[submodule "plugins/kidev.weekly-revenge"]
+	path = plugins/kidev.weekly-revenge
+	url = https://github.com/LegionTD2-Modding/Weekly-Revenge
