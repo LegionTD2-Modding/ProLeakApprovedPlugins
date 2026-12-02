@@ -102,13 +102,14 @@ jobs:
         env:
           PLUGIN: ${{ matrix.plugin.id }}
           VERSION: ${{ matrix.plugin.version }}
-        run: mv project/out/plugin.bundle "project/out/$PLUGIN-$VERSION.bundle"
+        # The editor's container runs as root and owns project/out.
+        run: cp project/out/plugin.bundle "$PLUGIN-$VERSION.bundle"
 
       - name: Keep the bundle
         uses: actions/upload-artifact@v7.0.2
         with:
           name: bundle-${{ matrix.plugin.id }}-${{ matrix.plugin.version }}
-          path: project/out/${{ matrix.plugin.id }}-${{ matrix.plugin.version }}.bundle
+          path: ${{ matrix.plugin.id }}-${{ matrix.plugin.version }}.bundle
           if-no-files-found: error
 
   record:
