@@ -19,8 +19,8 @@ body:
     attributes:
       label: Repository
       description: >-
-        The plugin's public GitHub repository, owned by your own account. Write it as owner/name, such as `username/repo-name`, or as its URL, such as
-        `https://github.com/username/repo-name`.
+        The plugin's public GitHub repository, owned by your own account.  
+        Write it as owner/name, such as `username/repo-name`, or as its URL, such as `https://github.com/username/repo-name`.
       placeholder: username/repo-name
     validations:
       required: true
@@ -29,7 +29,9 @@ body:
     attributes:
       label: Commit
       description: >-
-        The full 40-character hash of the commit to approve. The tag `v` followed by its version must point at it: `git rev-parse v1.2.0^{commit}` prints the hash of tag `v1.2.0`.
+        The full 40-character hash of the commit to approve.  
+        The tag `v` followed by its version must point at it:  
+        `git rev-parse v1.2.0^{commit}` prints the hash of tag `v1.2.0`.
       placeholder: 3f9c2e7a1b8d4c6e0f5a9b2d7c1e8f4a6b3d0c92
     validations:
       required: true
@@ -46,7 +48,8 @@ body:
     attributes:
       label: Description
       description: >-
-        One line for the plugin list, at most 200 characters. Characters other than letters, digits, spaces and . , : ; ' " ! ? ( ) / % + - become spaces.
+        One line for the plugin list, at most 200 characters.  
+        Characters other than letters, digits, spaces and . , : ; ' " ! ? ( ) / % + - become spaces.
       placeholder: What the plugin does, in one sentence.
     validations:
       required: true
@@ -55,7 +58,7 @@ body:
     attributes:
       label: What this version changes
       description: >-
-        Players see this text when this version installs. An update needs it; the first version may leave it empty.
+        Players see this text when this version installs. An update needs it but the first version may leave it empty.
       placeholder: |
         - Added feature
         - Fixed bug
