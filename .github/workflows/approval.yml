@@ -7,13 +7,13 @@ on:
     types: [closed]
   pull_request_review:
     types: [submitted]
+  workflow_dispatch:
 
 # One run at a time: issue and pull request events of a request, and two requests, never race.
-# Every event waits its turn; without a queue, a new event cancels the one already waiting.
+# A new event cancels the run already waiting; each run catches up on the events GitHub dropped.
 concurrency:
   group: approval
   cancel-in-progress: false
-  queue: max
 
 permissions: {}
 
@@ -21,6 +21,7 @@ jobs:
   bot:
     # Only request issues and the bot's own pull request branches; forks and other issues never queue a run.
     if: >-
+      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issues' && contains(github.event.issue.body, '### Repository')) ||
       (github.event_name != 'issues' && github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'approval/'))
