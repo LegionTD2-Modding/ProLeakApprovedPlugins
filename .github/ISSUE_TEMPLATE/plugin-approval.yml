@@ -8,7 +8,7 @@ body:
         Open one request per plugin and keep it for the plugin's whole life: its first version and every later update go through this issue.
 
         1. Push the plugin to a public GitHub repository and tag the commit `v` followed by its version, such as `v1.2.0`.
-        2. Fill in the form below and leave the title as it is. The bot checks the request and answers with a status comment, which it keeps up to date. Once the request passes, the bot names the issue after the plugin, such as `Plugin: My plugin (username.repo-name)`.
+        2. Fill in the form below and leave the title as it is. The bot checks the request and answers with a status comment, which it keeps up to date. The bot names the issue after the repository, such as `Plugin: username/repo-name (temporary title)`, then after the plugin once the request passes, such as `Plugin: My plugin (username.repo-name)`.
         3. When every check passes, the bot opens a pull request for a maintainer to review. Once they approve it, the plugin is listed in ProLeak's Mods menu.
 
         To fix the request or publish a new version, edit this first post: set the new commit, the new version and what it changes. To change only the line shown in the plugin list, edit the description alone. The bot closes a second request for the same repository as a duplicate.
