@@ -28,7 +28,7 @@ body:
     id: commit
     attributes:
       label: Commit
-      description: >-
+      description: |
         The full 40-character hash of the commit to approve.  
         The tag `v` followed by its version must point at it:  
         `git rev-parse v1.2.0^{commit}` prints the hash of tag `v1.2.0`.
@@ -47,7 +47,7 @@ body:
     id: description
     attributes:
       label: Description
-      description: >-
+      description: |
         One line for the plugin list, at most 200 characters.  
         Characters other than letters, digits, spaces and . , : ; ' " ! ? ( ) / % + - become spaces.
       placeholder: What the plugin does, in one sentence.
