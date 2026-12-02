@@ -4,3 +4,6 @@
 [submodule "plugins/kidev.weekly-revenge"]
 	path = plugins/kidev.weekly-revenge
 	url = https://github.com/LegionTD2-Modding/Weekly-Revenge
+[submodule "plugins/kidev.past-echo"]
+	path = plugins/kidev.past-echo
+	url = https://github.com/LegionTD2-Modding/Past-Echo

@@ -31,6 +31,19 @@
           "notes": "First approved version."
         }
       ]
+    },
+    {
+      "id": "kidev.past-echo",
+      "repo": "LegionTD2-Modding/Past-Echo",
+      "description": "During the build phase, the other team's last build stays in view on the map, as the scoreboard (Tab) shows it",
+      "issue": 8,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "9ced8f11adbbfaded46d869201a46da6a5e83ac4",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
