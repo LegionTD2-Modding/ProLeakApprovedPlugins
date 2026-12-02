@@ -98,11 +98,17 @@ jobs:
           versioning: None
           allowDirtyBuild: true
 
+      - name: Name the bundle after its release asset
+        env:
+          PLUGIN: ${{ matrix.plugin.id }}
+          VERSION: ${{ matrix.plugin.version }}
+        run: mv project/out/plugin.bundle "project/out/$PLUGIN-$VERSION.bundle"
+
       - name: Keep the bundle
         uses: actions/upload-artifact@v7.0.2
         with:
           name: bundle-${{ matrix.plugin.id }}-${{ matrix.plugin.version }}
-          path: project/out/plugin.bundle
+          path: project/out/${{ matrix.plugin.id }}-${{ matrix.plugin.version }}.bundle
           if-no-files-found: error
 
   record:
@@ -129,6 +135,7 @@ jobs:
         with:
           pattern: bundle-*
           path: built
+          merge-multiple: true
 
       - name: Upload each bundle and write its hash into approved.json
         env:
@@ -139,15 +146,14 @@ jobs:
           gh release view bundles --repo "$REPO" > /dev/null 2>&1 ||
             gh release create bundles --repo "$REPO" --title "Plugin bundles" --notes "The bundles the registry built."
           python3 - <<'EOF'
-          import hashlib, json, os, shutil, subprocess
+          import hashlib, json, os, subprocess
           repo = os.environ["REPO"]
           registry = json.load(open("approved.json"))
           for want in json.loads(os.environ["PLUGINS"]):
               name = f"{want['id']}-{want['version']}.bundle"
-              src = os.path.join("built", f"bundle-{want['id']}-{want['version']}", "plugin.bundle")
-              shutil.copyfile(src, name)
-              data = open(name, "rb").read()
-              subprocess.run(["gh", "release", "upload", "bundles", name, "--repo", repo, "--clobber"], check=True)
+              path = os.path.join("built", name)
+              data = open(path, "rb").read()
+              subprocess.run(["gh", "release", "upload", "bundles", path, "--repo", repo, "--clobber"], check=True)
               bundle = {"url": f"https://github.com/{repo}/releases/download/bundles/{name}",
                         "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
               plugin = next(p for p in registry["plugins"] if p["id"] == want["id"])
@@ -156,7 +162,6 @@ jobs:
               version.pop("bundle", None)
               version["bundle"] = bundle
               version["notes"] = notes
-              os.remove(name)
           with open("approved.json", "w") as f:
               f.write(json.dumps(registry, indent=2, ensure_ascii=False) + "\n")
           EOF
