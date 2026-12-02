@@ -16,3 +16,6 @@
 [submodule "plugins/kidev.unit-pov"]
 	path = plugins/kidev.unit-pov
 	url = https://github.com/LegionTD2-Modding/Unit-POV
+[submodule "plugins/kidev.gate-breaker"]
+	path = plugins/kidev.gate-breaker
+	url = https://github.com/LegionTD2-Modding/Gate-Breaker
