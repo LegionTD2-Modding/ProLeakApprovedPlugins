@@ -9,9 +9,11 @@ on:
     types: [submitted]
 
 # One run at a time: issue and pull request events of a request, and two requests, never race.
+# Every event waits its turn; without a queue, a new event cancels the one already waiting.
 concurrency:
   group: approval
   cancel-in-progress: false
+  queue: max
 
 permissions: {}
 
