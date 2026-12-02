@@ -83,6 +83,19 @@
           "notes": "First approved version."
         }
       ]
+    },
+    {
+      "id": "kidev.gate-breaker",
+      "repo": "LegionTD2-Modding/Gate-Breaker",
+      "description": "A local 2v2 mode where each wave must break the gate before it reaches the king, and cleared lanes rush to defend it",
+      "issue": 5,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "ae79ef1cd6946b62ffbea7d6571fe94b6c57ff42",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
