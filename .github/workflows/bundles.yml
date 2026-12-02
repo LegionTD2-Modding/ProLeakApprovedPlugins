@@ -79,7 +79,10 @@ jobs:
       - name: Check the bundle folder and lay out its project
         env:
           PLUGIN: ${{ matrix.plugin.id }}
-        run: proleak/tools/build-bundle.sh --prepare "registry/plugins/$PLUGIN" project
+        # game-ci's CLI refuses a project outside a git repository.
+        run: |
+          proleak/tools/build-bundle.sh --prepare "registry/plugins/$PLUGIN" project
+          git init -q project
 
       - name: Build the bundle
         uses: game-ci/unity-builder@eb1b9fba120c6e62c9fb7a7a81d6c107ce004c45 # v6.0.0
