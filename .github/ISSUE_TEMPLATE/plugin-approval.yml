@@ -18,7 +18,7 @@ body:
     id: repository
     attributes:
       label: Repository
-      description: >-
+      description: |
         The plugin's public GitHub repository, owned by your own account.  
         Write it as owner/name, such as `username/repo-name`, or as its URL, such as `https://github.com/username/repo-name`.
       placeholder: username/repo-name
