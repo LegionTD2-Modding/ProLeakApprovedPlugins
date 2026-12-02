@@ -57,6 +57,19 @@
           "notes": "First approved version."
         }
       ]
+    },
+    {
+      "id": "kidev.multi-cams",
+      "repo": "LegionTD2-Modding/Multi-Cams",
+      "description": "Split the screen in two and move each half's camera, the one under the mouse",
+      "issue": 6,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "aef8605a3201d3f45471d891b8878dd10af72ccc",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
