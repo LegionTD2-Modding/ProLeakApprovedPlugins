@@ -5,22 +5,21 @@ body:
   - type: markdown
     attributes:
       value: |
-        Open one request per plugin and keep it for the plugin's whole life: its first version and every later update go through this issue.
+        Use one request per plugin (for its first version and every update after it).
 
-        1. Push the plugin to a public GitHub repository and tag the commit `v` followed by its version, such as `v1.2.0`.
-        2. Fill in the form below and leave the title as it is. The bot checks the request and answers with a status comment, which it keeps up to date. The bot names the issue after the repository, such as `Plugin: username/repo-name (temporary title)`, then after the plugin once the request passes, such as `Plugin: My plugin (username.repo-name)`.
-        3. When every check passes, the bot opens a pull request for a maintainer to review. Once they approve it, the plugin is listed in ProLeak's Mods menu.
+        1. In the plugin's public GitHub repository, tag the commit to list `v` followed by its version, such as `v1.2.0`.
+        2. Fill in the form below. Leave the title as it is.
+        3. The bot checks the request and replies here. A maintainer then reviews the plugin, and once they approve it, it appears in ProLeak's Mods menu.
 
-        To fix the request or publish a new version, edit this first post: set the new commit, the new version and what it changes. To change only the line shown in the plugin list, edit the description alone. The bot closes a second request for the same repository as a duplicate.
+        To fix the request or publish an update, edit this first post in issues.
 
-        [Publishing plugins](https://proleak.org/publishing/) lists every check the bot runs.
+        More details in the [Publishing plugins](https://proleak.org/publishing/) page.
   - type: input
     id: repository
     attributes:
       label: Repository
       description: >-
-        The plugin's public GitHub repository, owned by your own account (reviewers and maintainers
-        may name any). Write it as owner/name, such as `username/repo-name`, or as its URL, such as
+        The plugin's public GitHub repository, owned by your own account. Write it as owner/name, such as `username/repo-name`, or as its URL, such as
         `https://github.com/username/repo-name`.
       placeholder: username/repo-name
     validations:
@@ -30,8 +29,7 @@ body:
     attributes:
       label: Commit
       description: >-
-        The full 40-character hash of the commit to approve. The tag `v` followed by its version
-        must point at it: `git rev-parse v1.2.0^{commit}` prints the hash of tag `v1.2.0`.
+        The full 40-character hash of the commit to approve. The tag `v` followed by its version must point at it: `git rev-parse v1.2.0^{commit}` prints the hash of tag `v1.2.0`.
       placeholder: 3f9c2e7a1b8d4c6e0f5a9b2d7c1e8f4a6b3d0c92
     validations:
       required: true
@@ -48,10 +46,8 @@ body:
     attributes:
       label: Description
       description: >-
-        One line for the plugin list, at most 200 characters, such as "See the game through the
-        eyes of any unit." Characters other than letters, digits, spaces and
-        . , : ; ' " ! ? ( ) / % + - become spaces.
-      placeholder: See the game through the eyes of any unit.
+        One line for the plugin list, at most 200 characters. Characters other than letters, digits, spaces and . , : ; ' " ! ? ( ) / % + - become spaces.
+      placeholder: What the plugin does, in one sentence.
     validations:
       required: true
   - type: textarea
@@ -59,11 +55,10 @@ body:
     attributes:
       label: What this version changes
       description: >-
-        Players see this text when this version installs. An update needs it; the first version
-        may leave it empty.
+        Players see this text when this version installs. An update needs it; the first version may leave it empty.
       placeholder: |
-        - Follow the unit's head when it turns.
-        - Add a key that switches to the next unit.
+        - Added feature
+        - Fixed bug
   - type: checkboxes
     id: checklist
     attributes:
