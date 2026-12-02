@@ -18,6 +18,19 @@
           "notes": "First approved version."
         }
       ]
+    },
+    {
+      "id": "kidev.weekly-revenge",
+      "repo": "LegionTD2-Modding/Weekly-Revenge",
+      "description": "Attack last week's weekly challenge winner's build with the wave they held, and order the attackers to break through",
+      "issue": 3,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "3017af886f863bf777ea5b52fc7e5279f99f22c5",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
