@@ -16,6 +16,16 @@
             "size": 64242
           },
           "notes": "First approved version."
+        },
+        {
+          "version": "1.0.2",
+          "commit": "2cc26a55684474cb021df1347f1ca9bf12c497d2",
+          "bundle": {
+            "url": "https://github.com/LegionTD2-Modding/ProLeakApprovedPlugins/releases/download/bundles/kidev.better-lane-skins-1.0.2.bundle",
+            "sha256": "8ce912b063b0e5bf036927940051b7b116f91296d0ec4e83e64c08670285c919",
+            "size": 64242
+          },
+          "notes": "- Increased required ProLeak version, changed title"
         }
       ]
     },
