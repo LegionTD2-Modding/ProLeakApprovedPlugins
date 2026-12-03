@@ -16,6 +16,11 @@
             "size": 64242
           },
           "notes": "First approved version."
+        },
+        {
+          "version": "1.0.2",
+          "commit": "2cc26a55684474cb021df1347f1ca9bf12c497d2",
+          "notes": "- Increased required ProLeak version, changed title"
         }
       ]
     },
