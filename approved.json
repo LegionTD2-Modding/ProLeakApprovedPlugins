@@ -29,6 +29,11 @@
           "version": "1.0.0",
           "commit": "3017af886f863bf777ea5b52fc7e5279f99f22c5",
           "notes": "First approved version."
+        },
+        {
+          "version": "1.0.1",
+          "commit": "7bd2aa603d9be20eae5a59f799252aa7ca82606d",
+          "notes": "Update required ProLeak version"
         }
       ]
     },
