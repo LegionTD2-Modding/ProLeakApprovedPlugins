@@ -40,6 +40,11 @@
         {
           "version": "1.2.0",
           "commit": "da22f0e7e24f89d55665133ca4f3504f0cd908af",
+          "bundle": {
+            "url": "https://github.com/LegionTD2-Modding/ProLeakApprovedPlugins/releases/download/bundles/kidev.better-lane-skins-1.2.0.bundle",
+            "sha256": "8b7d2031901b96a98bf2bb2438f7e8b9eaf9de17c542057ec18e6a5b76dfec56",
+            "size": 94484
+          },
           "notes": "- Improved snow shader"
         }
       ]
