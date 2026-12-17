@@ -46,6 +46,11 @@
             "size": 94484
           },
           "notes": "- Improved snow shader"
+        },
+        {
+          "version": "1.3.0",
+          "commit": "008618d39af685db237f1b84abffde57284f96ae",
+          "notes": "- Improved performance of all shaders\n- Improved snow and water shaders for winter maps"
         }
       ]
     },
