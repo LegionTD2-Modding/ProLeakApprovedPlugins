@@ -84,6 +84,11 @@
           "version": "1.1.0",
           "commit": "6102f485b7302e76c851c82f68b48dfd1e846b17",
           "notes": "- Improved control of units\n- Improved UI"
+        },
+        {
+          "version": "1.2.0",
+          "commit": "dbc5ebcb3a67d84e7b4297714e847e623b858f14",
+          "notes": "- Fixed Mimics not being merged by two\n- Fixed UI issues with sent mercs icons being reversed"
         }
       ]
     },
