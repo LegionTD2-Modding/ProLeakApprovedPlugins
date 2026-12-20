@@ -89,6 +89,11 @@
           "version": "1.2.0",
           "commit": "dbc5ebcb3a67d84e7b4297714e847e623b858f14",
           "notes": "- Fixed Mimics not being merged by two\n- Fixed UI issues with sent mercs icons being reversed"
+        },
+        {
+          "version": "1.3.0",
+          "commit": "ce67dd6efc3b1dac2caee641080c00c9ff41eb50",
+          "notes": "- Updated to use the latest lobby seat feature"
         }
       ]
     },
