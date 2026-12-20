@@ -189,6 +189,11 @@
           "version": "1.2.0",
           "commit": "ca00612cba113a749d8b7bca33ecab980eb8379b",
           "notes": "- Made open slot logic work with new local multiplayer feature"
+        },
+        {
+          "version": "1.3.0",
+          "commit": "37fdb449e07fc65ecf8327b0228dcc2166f5bf69",
+          "notes": "- Updated to use the latest lobby seat feature"
         }
       ]
     }
