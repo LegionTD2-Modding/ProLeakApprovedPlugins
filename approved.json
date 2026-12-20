@@ -179,6 +179,11 @@
           "version": "1.0.2",
           "commit": "df15c54b4284bd9a40aa969029a58606d3aeb21b",
           "notes": "- Increased required ProLeak version, changed title"
+        },
+        {
+          "version": "1.2.0",
+          "commit": "ca00612cba113a749d8b7bca33ecab980eb8379b",
+          "notes": "- Made open slot logic work with new local multiplayer feature"
         }
       ]
     }
