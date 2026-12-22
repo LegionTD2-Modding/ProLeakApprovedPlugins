@@ -214,6 +214,19 @@
           "notes": "First approved version."
         }
       ]
+    },
+    {
+      "id": "kidev.onslaught",
+      "repo": "LegionTD2-Modding/Onslaught",
+      "description": "No build phase: place fighters at any time and survive",
+      "issue": 31,
+      "versions": [
+        {
+          "version": "1.2.0",
+          "commit": "197e6a197b91b0295e7e212e540a66b9d96a45d0",
+          "notes": "- Added the wave reached on the end screen in Survival"
+        }
+      ]
     }
   ]
 }
