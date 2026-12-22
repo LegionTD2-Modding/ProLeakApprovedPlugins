@@ -22,3 +22,6 @@
 [submodule "plugins/drachir.drachbot-overlay"]
 	path = plugins/drachir.drachbot-overlay
 	url = https://github.com/LegionTD2-Modding/Drachbot-Overlay
+[submodule "plugins/kidev.onslaught"]
+	path = plugins/kidev.onslaught
+	url = https://github.com/LegionTD2-Modding/Onslaught
