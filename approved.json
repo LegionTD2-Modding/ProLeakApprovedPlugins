@@ -196,6 +196,19 @@
           "notes": "- Updated to use the latest lobby seat feature"
         }
       ]
+    },
+    {
+      "id": "kidev.royal-guard",
+      "repo": "LegionTD2-Modding/Royal-Guard",
+      "description": "Both players of a team build only in front of their king",
+      "issue": 32,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "9a7b52d6d3fc0aad93cbb4dbc4bcd18f5cf321cd",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }

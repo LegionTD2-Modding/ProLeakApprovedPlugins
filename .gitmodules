@@ -19,3 +19,6 @@
 [submodule "plugins/kidev.gate-breaker"]
 	path = plugins/kidev.gate-breaker
 	url = https://github.com/LegionTD2-Modding/Gate-Breaker
+[submodule "plugins/kidev.royal-guard"]
+	path = plugins/kidev.royal-guard
+	url = https://github.com/LegionTD2-Modding/Royal-Guard
