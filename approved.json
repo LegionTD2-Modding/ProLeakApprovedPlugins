@@ -196,6 +196,19 @@
           "notes": "- Updated to use the latest lobby seat feature"
         }
       ]
+    },
+    {
+      "id": "drachir.drachbot-overlay",
+      "repo": "LegionTD2-Modding/Drachbot-Overlay",
+      "description": "Displays each player's recent ranked games on the loading screen and on profiles",
+      "issue": 37,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "1d6ef33f644a257d057b1db9d4297ec3015172e3",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
