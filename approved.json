@@ -227,6 +227,19 @@
           "notes": "- Added the wave reached on the end screen in Survival"
         }
       ]
+    },
+    {
+      "id": "kidev.royal-guard",
+      "repo": "LegionTD2-Modding/Royal-Guard",
+      "description": "Dual build in 2v2 games",
+      "issue": 35,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "commit": "b2608c2156a1ff04d925b83649e1a37e076f79de",
+          "notes": "First approved version."
+        }
+      ]
     }
   ]
 }
