@@ -25,6 +25,3 @@
 [submodule "plugins/kidev.onslaught"]
 	path = plugins/kidev.onslaught
 	url = https://github.com/LegionTD2-Modding/Onslaught
-[submodule "plugins/kidev.royal-guard"]
-	path = plugins/kidev.royal-guard
-	url = https://github.com/LegionTD2-Modding/Royal-Guard
