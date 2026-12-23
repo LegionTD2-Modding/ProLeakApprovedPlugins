@@ -99,6 +99,11 @@
           "version": "1.4.0",
           "commit": "f24fc5fc6c63e1d851f830b4cefea76269a6a21c",
           "notes": "- Updated to use the new ProLeak flexible bots"
+        },
+        {
+          "version": "1.5.0",
+          "commit": "79b80a3fc46f43e9fcce014865c230357c821717",
+          "notes": "- Added sprites on success"
         }
       ]
     },
