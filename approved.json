@@ -235,6 +235,11 @@
           "version": "1.2.0",
           "commit": "197e6a197b91b0295e7e212e540a66b9d96a45d0",
           "notes": "- Added the wave reached on the end screen in Survival"
+        },
+        {
+          "version": "1.3.0",
+          "commit": "bdc105c6e3a868a7d79c47674f87a2fc80816e77",
+          "notes": "- Improved balance"
         }
       ]
     },
