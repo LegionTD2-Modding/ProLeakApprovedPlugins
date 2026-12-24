@@ -240,6 +240,11 @@
           "version": "1.3.0",
           "commit": "bdc105c6e3a868a7d79c47674f87a2fc80816e77",
           "notes": "- Improved balance"
+        },
+        {
+          "version": "1.4.0",
+          "commit": "621119efefd1aaa14f5f3d4394a418e84bccfbaf",
+          "notes": "- Hide the versus screen in Survival"
         }
       ]
     },
