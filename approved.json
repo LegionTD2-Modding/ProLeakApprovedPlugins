@@ -245,6 +245,11 @@
           "version": "1.4.0",
           "commit": "621119efefd1aaa14f5f3d4394a418e84bccfbaf",
           "notes": "- Hide the versus screen in Survival"
+        },
+        {
+          "version": "1.5.1",
+          "commit": "28a53fa8224400a5f132f587dda1e79e095e4782",
+          "notes": "- Let Mercenaries be controlled"
         }
       ]
     },
