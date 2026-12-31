@@ -104,6 +104,11 @@
           "version": "1.5.0",
           "commit": "79b80a3fc46f43e9fcce014865c230357c821717",
           "notes": "- Added sprites on success"
+        },
+        {
+          "version": "1.6.0",
+          "commit": "94786358a4b01d3a028234d86bbb465008fc8314",
+          "notes": "- Improve path UI when controlling units"
         }
       ]
     },
