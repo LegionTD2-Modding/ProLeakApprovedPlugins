@@ -114,6 +114,11 @@
           "version": "1.6.1",
           "commit": "b488befbb4bc614344cafa9277c4957229d3152c",
           "notes": "- Improve path UI when controlling units"
+        },
+        {
+          "version": "1.7.0",
+          "commit": "9d714d12ec261220c03d890af2255d5118f18021",
+          "notes": "- Improve path UI when controlling units"
         }
       ]
     },
