@@ -250,6 +250,11 @@
           "version": "1.5.1",
           "commit": "28a53fa8224400a5f132f587dda1e79e095e4782",
           "notes": "- Let Mercenaries be controlled"
+        },
+        {
+          "version": "1.6.0",
+          "commit": "6bd68f158f2373b4f286f186ee0c0f2bf008b096",
+          "notes": "- Improve path UI when controlling mercs"
         }
       ]
     },
