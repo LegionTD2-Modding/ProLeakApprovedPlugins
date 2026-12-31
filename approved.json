@@ -270,6 +270,11 @@
           "version": "1.6.1",
           "commit": "3e4223be84f2db78f5356022c36387c09ada2e98",
           "notes": "- Improve path UI when controlling mercs"
+        },
+        {
+          "version": "1.7.0",
+          "commit": "b1ed56707e6175cab9ce12e18a81db3adafef191",
+          "notes": "- Improve path UI when controlling mercs"
         }
       ]
     },
